@@ -107,6 +107,80 @@ textarea{border-radius:14px;border:1px solid #d2d2d9;background:#fcfcfc;margin-t
 #ambient svg{mask-image:linear-gradient(90deg,transparent,#000 23%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 23%,#000 85%,transparent)}
 #view{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #score span{min-width:0}
+
+/* Eşestiyon • matching swatches link the four physical pads to their controls. */
+.dControl,.dSetting,.dSetting label,.dPads,#dRead,#dRead>div,.dVolume{display:flex;align-items:center}
+.dControl,#dRead{justify-content:space-between;gap:12px}
+.dPads,.dSetting{gap:8px}
+.dPads button,#dMic{font-size:15px;padding:0 17px;min-height:45px;border-radius:26px;letter-spacing:-.18px}
+.dPads button{background:#f1f2f5;gap:8px}
+.dPads b,#dRead span:before{width:11px;height:11px;display:inline-block;border-radius:50%;background:var(--color);box-shadow:inset 0 0 0 1px #0016401c}
+.dPads button[aria-pressed=true]{background:#1b2437;color:white}
+.dPads button[aria-pressed=true] b{box-shadow:0 0 9px color-mix(in srgb,var(--color) 50%,transparent)}
+.dSetting label,.dVolume{font-size:14px;font-weight:550;color:#545763;gap:7px}
+.dSetting label{padding-left:8px}
+.dSetting select{cursor:pointer;border:1px solid #d9dce3;border-radius:12px;height:44px;font-size:15px;color:#202536;background:white;padding:0 6px}
+#dMic{border:1px solid #cfd2db;min-width:168px}
+#dMic[aria-pressed=true]{background:#ffece8;color:#ae3010;border-color:#ffc4b2}
+#dRead{font-size:15px;justify-content:flex-start;gap:26px;border-top:1px solid #e9eaf0;padding-top:12px}
+#dRead>div{gap:10px}
+#dRead span{display:flex;gap:7px;align-items:center;font-size:14px;color:#535561}
+#dRead span:before{content:"";background:#fe7135}
+#dRead .dOutput span:before{background:#35cebb}
+#dRead strong{font-size:19px;font-weight:650;letter-spacing:-.45px}
+.dInput{min-width:104px}
+.dVolume{margin-left:auto;gap:12px}
+.dVolume output{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.dVolume input[type=range]{width:clamp(100px,15vw,200px);accent-color:#0c9286}
+#desk #dMsg{color:#555e6c;font-size:14px;text-align:center;margin:14px 0 0;line-height:1.45}
+[data-item="10"] #piano{margin-top:11px}
+#piano.keyboard .played{background:linear-gradient(#ffaf6e,#ff713b)!important;color:#391e0e;border-color:#d15b24;box-shadow:inset 0 -6px #d84e1f}
+#piano.keyboard .support{background:linear-gradient(#89f7e3,#34d3bd)!important;color:#073a3c;border-color:#22a39b;box-shadow:inset 0 -6px #1ba594}
+body[data-item="10"] .shadow{bottom:10%;width:64%;left:18%}
+@media(max-width:1150px){
+ .dPads button,#dMic{font-size:14px;padding:0 13px;gap:6px}.dPads,.dSetting{gap:5px}#dMic{min-width:157px}
+ .dSetting label{padding-left:3px}.dSetting select{font-size:14px}
+}
+@media(max-width:935px){
+ .dControl{display:grid;grid-template-columns:1fr auto;gap:12px 9px}
+ .dSetting{grid-row:2;grid-column:1/-1;gap:18px}
+ .dSetting label{padding:0}.dSetting select{min-width:115px}
+ .dPads{gap:8px}.dPads button{padding:0 16px}
+}
+@media(max-height:830px) and (min-width:736px){
+ .playing[data-item="10"] .wrap{height:clamp(252px,37vh,288px)}
+ .playing[data-item="10"] .info{padding:8px 0}
+ .playing[data-item="10"] h1{font-size:39px;margin:9px 0}
+ .playing[data-item="10"] #desc{font-size:16px;line-height:1.4}
+ .playing[data-item="10"] #desk{padding-block:14px}
+ .playing[data-item="10"] #dRead{margin-top:12px;padding-top:7px}
+ .playing[data-item="10"] #piano{height:clamp(105px,18vh,145px)}
+ .playing[data-item="10"] #hint{bottom:5px;font-size:13px}
+}
+@media(max-width:735px){
+ .dPads button{padding:0 9px;font-size:13px;gap:5px}
+ #dRead{gap:14px;flex-wrap:wrap}.dInput{min-width:70px}
+ #dRead strong{font-size:17px}#dRead>div{gap:6px}
+ #desk #dRead{margin-top:12px;padding-top:10px}
+ #desk #dMsg{font-size:13px}
+ .dVolume{gap:5px}.dVolume input[type=range]{width:88px}
+}
+@media(max-width:555px){
+ .dControl{display:flex;flex-wrap:wrap;gap:9px}
+ .dPads{flex-basis:100%;gap:4px}.dPads button{flex:1;padding:0 3px;min-height:42px}
+ .dSetting{gap:5px;flex:1}.dSetting select{min-width:0;font-size:13px;padding:0 2px;height:38px}
+ .dSetting label{flex-direction:column;align-items:stretch;flex:1;gap:4px;font-size:12px}
+ #dMic{align-self:flex-end;padding:0 6px;min-width:0;min-height:38px;font-size:12px;gap:4px}#dMic svg{width:16px}
+ #dRead{gap:5px 17px}.dVolume{width:100%;gap:10px}.dVolume input[type=range]{flex:1}
+ #filters button{min-width:39px;padding:0 8px}
+ #piano.keyboard button{font-size:10px;border-radius:0 0 5px 5px}
+}
+@media(max-width:395px){
+ .bar{align-items:start;flex-direction:column;gap:12px}#filters{width:100%}#filters button{flex:1}
+ #dMic{font-size:11px}#dMic svg{display:none}
+}
+
+.playing.full #dMic[aria-pressed=true]{position:fixed;left:18px;top:18px;z-index:24}
 </style></head>
 <body><header><nav><button id="brand" title="Sergi ana sayfası"><span class="logo"><b></b><b></b><b></b><b></b><b></b><b></b></span>SesLab</button><span id="project">Müziğe Hizmet Eden İcatlar</span><div class="spacer"></div><button id="about" class="plain"><i data-i="info"></i><span>Sergi hakkında</span></button><button id="sound" class="round" aria-label="Sesi kapat" title="Sesi kapat"><i data-i="sound"></i></button></nav></header>
 <main>
@@ -114,13 +188,13 @@ textarea{border-radius:14px;border:1px solid #d2d2d9;background:#fcfcfc;margin-t
 <div class="info"><div class="meta"><span id="grade"></span><span id="kind"></span></div>
 <h1 id="title"></h1><p id="desc"></p>
 <div class="actions"><button id="try" class="primary"></button><button id="sketch" class="plain"><i data-i="edit"></i>Eskiz</button></div>
-<div class="pager"><button class="round" id="prev" aria-label="Önceki icat"><i data-i="left"></i></button><span id="curr"></span><span class="line"><b></b></span><span id="total">10</span><button class="round" id="next" aria-label="Sonraki icat"><i data-i="right"></i></button></div>
+<div class="pager"><button class="round" id="prev" aria-label="Önceki icat"><i data-i="left"></i></button><span id="curr"></span><span class="line"><b></b></span><span id="total">11</span><button class="round" id="next" aria-label="Sonraki icat"><i data-i="right"></i></button></div>
 </div>
 <div id="view"><div id="ambient"></div><div class="shadow"></div><canvas id="scene" aria-label="Etkileşimli üç boyutlu model"></canvas>
 <div class="tools"><button id="expand" class="round" title="Tam ekran" aria-label="Tam ekran"><i data-i="full"></i></button><button class="round" id="reset" aria-label="Görünümü sıfırla" title="Görünümü sıfırla"><i data-i="reset"></i></button></div>
 <div id="cue"></div><div id="hint"></div></div></div></section>
 <section id="desk" hidden></section>
-<section id="gallery"><div class="bar"><h2>Koleksiyon <span id="count">10</span></h2><div id="filters"><button class="sel">Tümü</button><button>6/B</button><button>6/C</button></div></div><div id="cards"></div></section></main>
+<section id="gallery"><div class="bar"><h2>Koleksiyon <span id="count">11</span></h2><div id="filters"><button class="sel">Tümü</button><button>6/A</button><button>6/B</button><button>6/C</button></div></div><div id="cards"></div></section></main>
 <footer>İzmir SEV Ortaokulu <span>6. sınıf müzik atölyesi</span></footer>
 <dialog id="modal"><button class="round" id="close" aria-label="Kapat"><i data-i="close"></i></button><div id="details"></div></dialog>
 <script>
@@ -212,6 +286,265 @@ function dots(p,w,h,x,y,z,r=.012,step=.047){
  let a=new T.InstancedMesh(geo.hole??=new T.CircleGeometry(1,10),ink,pts.length)
  pts.forEach((pt,i)=>a.setMatrixAt(i,new T.Matrix4().makeScale(r,r,1).setPosition(...pt)));p.add(a)
 }
+;
+// 6/A • Eşestiyon. The four pads follow the cross in the class sketch.
+const duoNames=['Üçlü','Beşli','Oktav','Akor'],duoColors=['#5ef3df','#ff9861','#b99aff','#e7fa87']
+function esestiyon(a,s){
+ const shell=mat('#eee9dc',.29,.315,grain,.0018),seal=mat('#0d1423',.22,.34),
+ blue=mat('#233552',.51,.27,grain,.0017),anod=mat('#415574',.72,.26),dark=mat('#0d1725',.18,.51,grain,.003)
+ // Soft-touch underside, two-piece casing and brushed aluminium belt.
+ slab(a,rubber,3.36,1.95,.137,.235,0,0,-.307,.068)
+ slab(a,blue,3.507,2.1,.22,.242,0,0,-.183,.104)
+ slab(a,ink,3.63,2.23,.082,.282,0,0,-.023,.026)
+ slab(a,ti,3.652,2.252,.019,.302,0,0,-.007,.008)
+ slab(a,shell,3.503,2.105,.206,.238,0,0,.212,.101)
+ // Four inset square pads with luminous bars whose original positions match the board.
+ slab(a,anod,2.39,1.846,.026,.174,-.44,0,.418,.023)
+ slab(a,seal,2.344,1.808,.032,.155,-.44,0,.452,.015)
+ s.pads=[];s.bars=[];s.rings=[]
+ for(let i=0;i<4;i++){
+  let right=i%2===1,upper=i<2,side=right?1:-1,x=-.44+side*.575,y=upper?.437:-.437
+  let b=hit(group(a,x,y,.487),'duo',i),color=duoColors[i]
+  s.pads.push(b)
+  let edge=slab(b,lit(i===0?color:'#40516a'),1.071,.792,.04,.101,0,0,.006,.018)
+  s.rings.push(edge)
+  slab(b,mat(['#184348','#522e28','#332b54','#354034'][i],.19,.4,grain,.0014),1.032,.748,.043,.091,0,0,.057,.025)
+  let xp=side*(upper?.105:-.135),led=group(b,xp,-.219,.102),h=upper?.488:.283
+  slab(b,ink,.144,.545,.012,.068,xp,.016,.1,.006)
+  slab(b,black,.093,.504,.01,.045,xp,.016,.112,.003)
+  // Fixed base makes the animated meter rise like a luminous reed.
+  let line=group(led,0,0,.023)
+  slab(line,lit(color),.087,h,.012,.042,0,h/2,0,.002)
+  s.bars.push(line)
+  label(b,duoNames[i].toLocaleUpperCase('tr'),.316,upper?-.272*side:.278*side,-.244,.112,color,.089)
+  for(let j=0;j<6;j++)box(b,ti,j%2?.039:.071,.009,.005,.002,xp+.148*side,-.14+j*.073,.114)
+ }
+ // Receiver and rotary encoder.
+ let x=1.236
+ mark(a,x-.252,.881,.426,.128,blue);label(a,'6 / A',.268,x+.124,.877,.427,'#203048',.107)
+ slab(a,ti,.683,.334,.025,.062,x,.531,.423,.017)
+ setScreen(a,s,'EŞESTİYON',x,.531,.45,.606,.253)
+ hit(box(a,ghost,.716,.37,.071,.025,x,.526,.45),'duoSound')
+ let dial=knob(a,x,-.094,.439,.245,silver);s.dial=hit(dial,'duoSound')
+ cyl(dial,blue,.188,.011,0,0,.152);tor(dial,anod,.179,.007,0,0,.159)
+ box(dial,lit('#fd8444'),.022,.085,.012,.005,0,.137,.17)
+ for(let k=0;k<17;k++){
+  let q=-pi*.234+k*(pi*1.47/16)
+  cyl(a,k%4===0?ink:ti,k%4===0?.016:.009,.006,x+.337*Math.cos(q),-.094+.337*Math.sin(q),.419)
+ }
+ label(a,'T I N I',.244,x,-.457,.421,'#203048',.077)
+ dots(a,.677,.345,x,-.731,.422,.014,.044)
+ s.micLED=cyl(a,lit('#fa5421'),.022,.012,x+.28,.88,.421)
+ for(let h of [-1,1])for(let j of [-1,1]){
+  let px=h*1.648,py=j*.989
+  cyl(a,ti,.039,.01,px,py,.411)
+  cyl(a,ink,.018,.01,px,py,.417,X,0,0,.018,6)
+ }
+ const front=group(a,0,-1.157,.177,X)
+ slab(front,ink,2.012,.18,.013,.081,-.39,0,0,.009)
+ for(let j=0;j<45;j++)box(front,anod,.012,.12,.016,.004,-1.29+j*.041,0,.012)
+ label(front,'E Ş E S T İ Y O N',.721,1.076,0,.011,'#293452',.081)
+ let ports=group(a,1.857,0,-.168,0,X,0)
+ for(let y of [.496,.194]){cyl(ports,ti,.094,.017,0,y,0);cyl(ports,ink,.064,.019,0,y,.008)}
+ slab(ports,black,.094,.347,.016,.047,0,-.314,0,.006);box(ports,ti,.016,.221,.016,.005,0,-.314,.011)
+ let back=group(a,0,0,-.453,0,pi)
+ mark(back,0,.308,.002,.311,ti)
+ label(back,'S E S L A B     /     6 A',1.279,0,-.027,.005,'#c9d4e8',.124)
+ label(back,'EŞESTİYON',.828,0,-.28,.005,'#b5bfd1',.136)
+ for(let j of [-1,1])for(let h of [-1,1]){
+  cyl(back,black,.145,.048,1.414*j,.748*h,0)
+  tor(back,ti,.119,.006,1.414*j,.748*h,.023)
+ }
+}
+
+
+// The input is a single played note. No phrase or backing track is sequenced.
+const duoVoices=['Kadife','Flüt','Klasik','Piyano']
+
+const duoRoots=['Do','Re♭','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si']
+function duoName(n,root){
+ let pitch=n%12
+ if([1,3,5,8,10].includes(root))return ['Do','Re♭','Re','Mi♭','Mi','Fa','Sol♭','Sol','La♭','La','Si♭','Si'][pitch]
+ if(root===6&&pitch===5)return 'Mi♯'
+ return solfege(n)
+}
+function duoHarmony(n,root,pad){
+ const rel=((n-root)%12+12)%12,scaleNotes=[0,2,4,5,7,9,11],j=scaleNotes.indexOf(rel)
+ const above=k=>j<0?n+(k===2?3:7):n+scaleNotes[(j+k)%7]+12*Math.floor((j+k)/7)-rel
+ return [[above(2)],[above(4)],[n+12],[above(2),above(4)]][pad]
+}
+function detectPitch(samples,rate,work){
+ // Normalized difference with the first good minimum, followed by fractional-lag refinement.
+ let count=samples.length,step=rate>72000?4:rate>35000?2:1,limit=Math.min(Math.floor(rate/(step*72)),Math.floor(count/(step*2))-2)
+ let size=Math.floor(count/step)-limit-2,energy=0,mean=0
+ for(let n=0;n<count;n+=step){let x=samples[n];mean+=x;energy+=x*x}
+ mean*=step/count
+ if(energy*step/count-mean*mean<.000026)return null
+ let sum=0,begin=Math.max(3,Math.floor(rate/(step*1200))),peak=0
+ for(let lag=1;lag<=limit;lag++){
+  let diff=0
+  for(let j=0;j<size*step;j+=step){let d=samples[j]-samples[j+lag*step];diff+=d*d}
+  sum+=diff;work[lag]=diff*lag/Math.max(sum,1e-11)
+  if(lag>begin+1&&work[lag-1]<.17&&work[lag-1]<work[lag-2]&&work[lag]>=work[lag-1]){peak=lag-1;break}
+ }
+ if(!peak)return null
+ let u=work[peak-1],v0=work[peak],w=work[peak+1],fraction=.5*(u-w)/Math.max(1e-10,u+w-2*v0)
+ let freq=rate/step/(peak+fraction),midi=69+12*Math.log2(freq/440)
+ if(midi<37||midi>86)return null
+ return {n:Math.round(midi),level:Math.min(1,Math.sqrt(energy*step/count)*9),freq}
+}
+let duo=null
+function startDuo(){
+ const current=duo={pad:0,voice:0,root:0,last:null,peak:0,mix:68,stamp:-10,alive:true,
+ source:null,stream:null,request:0,waiting:false,streak:0,previous:null,now:null,lastSeen:0,once:false,release:null}
+ let mic='<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M9 22h6"/></svg>'
+ $('desk').innerHTML='<div class="dControl"><div class="dPads" id="dPads">'+duoNames.map((n,i)=>'<button style="--color:'+duoColors[i]+'" aria-pressed="'+(i===0)+'"><b></b>'+n+'</button>').join('')+'</div>'+
+ '<div class="dSetting"><label>Ton<select id="dKey">'+duoRoots.map((n,i)=>'<option value="'+i+'">'+n+' majör</option>').join('')+'</select></label><label>Tını<select id="dTone">'+duoVoices.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label></div>'+
+ '<button id="dMic" aria-pressed="false">'+mic+'<span id="dMicLabel">Mikrofonu aç</span></button></div>'+
+ '<div id="dRead"><div class="dInput"><span>Sen</span><strong id="dIn">—</strong></div><div class="dOutput"><span>Eşestiyon</span><strong id="dOut">—</strong></div>'+
+ '<label class="dVolume">Eşlik <input aria-label="Eşlik sesinin seviyesi" id="dLevel" type="range" min="0" max="100" value="68"><output id="dVal">%68</output></label></div>'+
+ '<div id="piano"></div><div id="dMsg" role="status">Bir tuşa dokun. Turuncu tuş senin, turkuaz tuşlar kutunun sesini gösterir.</div>'
+ const set=(element,key,fn)=>{ $(element).onchange=e=>{current[key]=Number(e.target.value);fn()} }
+ Array.from($('dPads').children).forEach((b,i)=>b.onclick=()=>duoMode(i))
+ set('dKey','root',()=>{if(current.last!==null&&!current.stream)duoTrigger(current.last,false);else if(current.stream)current.now=null})
+ set('dTone','voice',duoVoice)
+ $('dLevel').oninput=e=>{current.mix=+e.target.value;$('dVal').textContent='%'+current.mix;if(current.amp)current.amp.gain.setTargetAtTime(current.mix/100,ctx.currentTime,.02)}
+ $('dMic').onclick=()=>{if(current.stream||current.waiting)stopDuoMic(current);else askDuoMic(current)}
+ piano(2,i=>{if(duo!==current)return
+  if(current.stream||current.waiting)stopDuoMic(current)
+  duoTrigger(60+i,false)})
+ const kb=$('piano')
+ kb.onpointermove=e=>{
+  if(!e.buttons||current.stream||duo!==current)return
+  let el=document.elementFromPoint(e.clientX,e.clientY)
+  if(el&&el.parentNode===kb&&el.dataset.key!=null&&current.last!==+el.dataset.key+60)duoTrigger(+el.dataset.key+60,false)
+ }
+ model.dial.rotation.z=1.91
+ model.micLED.material.color.set('#fa5421')
+ model.display('EŞESTİYON')
+ current.amp=ctx.createGain();current.amp.gain.value=current.mix/100;current.amp.connect(bus)
+ duoPaint()
+}
+function duoPaint(){
+ if(!duo)return
+ model.rings.forEach((m,i)=>m.material.color.set(duo.pad===i?duoColors[i]:'#40516a'))
+ Array.from($('dPads').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===duo.pad)))
+ paint()
+}
+function duoMode(i){
+ if(!duo)return
+ audio();duo.pad=i;duoPaint()
+ if(duo.stream){duo.now=null;cue(duoNames[i]);return}
+ if(!duo.waiting)duoTrigger(duo.last??60+duo.root,false)
+}
+function duoVoice(next=false){
+ if(!duo)return
+ if(next===true){duo.voice=(duo.voice+1)%duoVoices.length;$('dTone').value=String(duo.voice)}
+ model.dial.rotation.z=1.91-duo.voice*1.28
+ cue(duoVoices[duo.voice])
+ if(duo.stream)duo.now=null
+ else if(duo.last!==null)duoTrigger(duo.last,false)
+ paint()
+}
+function duoClearKeys(){
+ let el=$('piano');if(!el)return
+ for(let k of el.children)k.classList.remove('played','support')
+}
+function duoTrigger(n,mic){
+ const u=duo;if(!u)return
+ let hv=duoHarmony(n,u.root,u.pad),out=hv.map(k=>duoName(k,u.root)),name=duoName(n,u.root)
+ if(!mic)note(n,'Piyano',1.18,.215)
+ // Reuse the existing instrument bank. Only the harmony goes to the wet gain.
+ if(u.release)u.release()
+ const gate=ctx.createGain();gate.connect(u.amp)
+ u.release=()=>{gate.gain.setTargetAtTime(.0001,ctx.currentTime,.026);setTimeout(()=>gate.disconnect(),240)}
+ hv.forEach(k=>note(k,duoVoices[u.voice],mic?2.55:1.57,(mic?.143:.235)/Math.sqrt(hv.length),0,-1,gate))
+ $('dIn').textContent=name;$('dOut').textContent=out.join(' + ')+(u.pad===2?' ↑':'')
+ model.display(([name,...out].join(' + ')).toLocaleUpperCase('tr'))
+ u.last=n;u.stamp=clock();u.peak=mic?.86:1;u.once=true
+ duoClearKeys()
+ let anchor=n<60||n>84?60+n%12:n
+ let highlights=hv.map(k=>{let h=anchor+(k-n);if(h>84)h-=12;if(h===anchor)h-=12;return h})
+ for(let i=0;i<25;i++){
+  let key=$('piano').children[i],p=60+i
+  if(p===anchor)key.classList.add('played')
+  else if(highlights.includes(p))key.classList.add('support')
+ }
+ if(!mic)$('dMsg').textContent=duoNames[u.pad]+' eşliği · '+name+' çaldın. '+(u.pad===2?'Kutu bir oktav üstünü ekledi.':'Kutu '+out.join(' ve ')+' ekledi.')
+ else $('dMsg').textContent='Dinliyor · '+Math.round(u.freq)+' Hz · Tek nota çal. Geri beslemeyi önlemek için kulaklık kullan.'
+}
+function stopDuoMic(u,reason){
+ if(!u)return
+ ++u.request;u.waiting=false
+ if(u.stream)u.stream.getTracks().forEach(t=>{t.onended=null;t.stop()})
+ u.stream=null;u.source?.disconnect();u.source=null;u.analysis?.disconnect();u.analysis=null
+ u.now=u.previous=null;u.streak=0;u.peak=0;u.last=null;u.stamp=-10;u.once=true
+ if(u.release){u.release();u.release=null}
+ if(duo!==u||!u.alive)return
+ $('dMicLabel').textContent='Mikrofonu aç';$('dMic').setAttribute('aria-pressed','false')
+ $('dMsg').textContent=reason||'Mikrofon kapalı. Ekrandaki klavyeyi çalabilirsin.'
+ $('dIn').textContent=$('dOut').textContent='—'
+ model.micLED.material.color.set('#fa5421');model.display('EŞESTİYON');duoClearKeys();paint()
+}
+async function askDuoMic(u){
+ if(!navigator.mediaDevices?.getUserMedia){stopDuoMic(u,'Mikrofon için SesLab’ı Safari’de HTTPS bağlantısıyla aç. Ekran klavyesini kullanabilirsin.');return}
+ audio();let req=++u.request
+ u.waiting=true;$('dMicLabel').textContent='İptal et';$('dMsg').textContent='Mikrofon izni bekleniyor. Ses cihazında işlenir, kaydedilmez.'
+ try{
+ let stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false,channelCount:1},video:false})
+ if(u!==duo||req!==u.request||!u.alive){stream.getTracks().forEach(t=>t.stop());return}
+ if(ctx.state!=='running')ctx.resume()
+ u.stream=stream;u.waiting=false;u.streak=0;u.now=u.last=null
+ if(u.release){u.release();u.release=null}
+ u.source=ctx.createMediaStreamSource(stream);u.analysis=ctx.createAnalyser()
+ u.analysis.fftSize=ctx.sampleRate>54000?4096:2048
+ u.samples=new Float32Array(u.analysis.fftSize);u.work=new Float32Array(u.analysis.fftSize)
+ u.source.connect(u.analysis)
+ stream.getAudioTracks()[0].onended=()=>stopDuoMic(u)
+ $('dMicLabel').textContent='Mikrofonu kapat';$('dMic').setAttribute('aria-pressed','true');$('dIn').textContent=$('dOut').textContent='—'
+ $('dMsg').textContent='Dinliyor · Kulaklık tak ve enstrümanında tek bir nota çal. Ses kaydedilmez.'
+ model.micLED.material.color.set('#28ffae');model.display('DİNLİYOR');duoClearKeys();paint()
+ }catch(e){if(u===duo&&req===u.request)stopDuoMic(u,'Mikrofon açılamadı. Tarayıcı iznini kontrol et veya ekran klavyesini kullan.')}
+}
+function duoFrame(t){
+ const u=duo;if(!u)return false
+ if(u.stream){
+ u.analysis.getFloatTimeDomainData(u.samples)
+ const hit=detectPitch(u.samples,ctx.sampleRate,u.work)
+ if(hit){
+  let {n,level,freq}=hit;u.lastSeen=t;u.freq=freq
+  u.streak=u.previous===n?u.streak+1:1;u.previous=n
+  if(u.streak>=2&&n!==u.now){u.now=n;duoTrigger(n,true)}
+  if(u.now!==null)u.peak=level
+ }else{
+  u.streak=0;u.previous=null
+  if(t-u.lastSeen>.14&&u.now!==null){
+   u.now=null;u.release?.();u.release=null;u.peak=0;u.once=true;duoClearKeys()
+   $('dIn').textContent=$('dOut').textContent='—';$('dMsg').textContent='Dinliyor · Şimdi başka bir nota çal.';model.display('DİNLİYOR')
+  }
+ }
+ }
+ let dt=Math.max(0,t-u.stamp),amp=u.stream?u.peak:dt>.88?0:Math.exp(-4*dt)
+ if(!amp&&!u.once)return false
+ model.pads.forEach((o,i)=>{
+ let k=i===u.pad?amp:amp*.38
+ o.position.z=.487-k*.026
+ model.bars[i].scale.y=(i<2?1-.53*k:1+.694*k)
+ })
+ model.rings[u.pad].material.color.set(duoColors[u.pad]).lerp(new T.Color('#ffffff'),.59*amp)
+ if(!amp)u.once=false
+ return true
+}
+function leaveDuo(){
+ const u=duo;if(!u)return
+ u.alive=false;stopDuoMic(u);u.amp?.disconnect()
+ model.pads.forEach((p,i)=>{p.position.z=.487;model.bars[i].scale.y=1;model.rings[i].material.color.set(i?'#40516a':duoColors[0])})
+ model.display('EŞESTİYON');model.micLED.material.color.set('#fa5421');model.dial.rotation.z=0;duo=null
+}
+
+function closeDuoInput(){if(duo&&(duo.stream||duo.waiting))stopDuoMic(duo)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)closeDuoInput()})
+window.addEventListener?.('pagehide',closeDuoInput)
 ;
 function guitar(a,s){
  cyl(a,rubber,1.39,.26,0,0,-.137,X,0,0,1.33,128);tor(a,rubber,1.32,.085,0,0,-.18)
@@ -443,7 +776,8 @@ const specs=[
  [rhythm,[.364,-.534,-.452],3.74],
  [book,[-.503,-.236,-.252],4.22],
  [visor,[.33,-.511,-.111],4.38],
- [metro,[.178,-.477,-.048],4.17]]
+ [metro,[.178,-.477,-.048],4.17],
+ [esestiyon,[-.49,-.46,-.125],4.23]]
 function build(i){
  let a=new T.Group(),s={parts:[],root:a,angle:specs[i][1],size:specs[i][2]}
  specs[i][0](a,s)
@@ -492,8 +826,8 @@ const spectra={
  'Saksafon':[1,.75,.44,.27,.2,.15,.21,.17,.08,.06],'Trompet':[.8,1,.84,.64,.49,.37,.29,.27,.22,.2,.15,.1,.08,.06,.04],'Trombon':[.91,1,.86,.57,.33,.21,.19,.16,.123,.091],'Korno':[1,.78,.46,.19,.14,.062,.044,.026],'Tuba':[1,.63,.65,.21,.12,.09,.05],'Öfonyum':[1,.65,.51,.41,.23,.14,.09,.04],
  'Kadife':[1,.21,.12,.079,.045],'Kristal':[1,.29,.04,.33,.02,.11,.07,.01,.09],'Dalga':[1,.48,.36,.19,.17,.15,.12,.1,.07,.05],
  'Koro':[.48,.89,1,.46,.12,.26,.33,.14,.056]}
-function note(n,kind='Piyano',len=1.1,vol=.21,delay=0,ch=-1){
- let t=ctx.currentTime+delay,f=hz(n),env=ctx.createGain(),o=ctx.createOscillator(),fil=ctx.createBiquadFilter(),dest=tracks[ch]||bus
+function note(n,kind='Piyano',len=1.1,vol=.21,delay=0,ch=-1,output=null){
+ let t=ctx.currentTime+delay,f=hz(n),env=ctx.createGain(),o=ctx.createOscillator(),fil=ctx.createBiquadFilter(),dest=output||tracks[ch]||bus
  if(!voices[kind]){let co=[0,...spectra[kind]];voices[kind]=ctx.createPeriodicWave(new Float32Array(co.length),Float32Array.from(co))}
  o.setPeriodicWave(voices[kind]);o.frequency.value=f
  let airy=windNames.includes(kind)||kind==='Koro'||kind==='Kadife',a=airy?.052:.005
@@ -612,8 +946,10 @@ const catalog=[
  ['Ritim Topu','6/C','Hareket ve ritim','Vurduğun yön ve vuruş hızın sesi değiştirir. Her sporun kendine özgü seslerini keşfet.','#fbefe6','Topa dokun veya farklı yönlere hızla kaydır. Otomatik mod parmak hareketinden sporu tahmin eder.'],
  ['Kitap Ayracı','6/C','Müzikli okuma','Bir sayfayı müziğe dönüştür. Ayraç metindeki ipuçlarını tarar ve hikâyenin havasına uygun bir tema besteler.','#edf1e7','Örnek bir sayfa seç veya kendi metnini yaz. Ayraç sözcüklere göre bir tema oluşturur.'],
  ['Piyano Gözlüğü','6/C','Sanal gerçeklik','Bir masaya bak ve önünde beliren tuşlarla piyano çal. Gözlüğün içinden görünen klavyeyi dene.','#e9eafa','İki elinin konumunu ekranda belirle. Ardından birden çok tuşa birlikte dokunarak akor çal.'],
- ['Düzronom','6/B','Müzik eğitimi','Melodiyi ritme uygun çal. Düzronom yanlış notayı veya vuruşu işaretler ve seni o adıma geri götürür.','#f6ece6','Sarkacı başlat, sayımı dinle ve işaretli notayı vuruşta çal. Hata yaptığında aynı adımı tekrarla.']]
-let idx=0,model,models=[],active=false,filter='Tümü',list=[],zoom=1,muted=false,last=0,lavaTime=0,mode='rotate',cueTimer,drag=new Map(),pinch
+ ['Düzronom','6/B','Müzik eğitimi','Melodiyi ritme uygun çal. Düzronom yanlış notayı veya vuruşu işaretler ve seni o adıma geri götürür.','#f6ece6','Sarkacı başlat, sayımı dinle ve işaretli notayı vuruşta çal. Hata yaptığında aynı adımı tekrarla.'],
+ ['Eşestiyon','6/A','Akıllı eşlik kutusu','Enstrümanının yanına koy ve bir nota çal. Eşestiyon seni dinler, çaldığın notaya uyumlu sesler ekler.','#e9f1f3','Bir eşlik seç ve klavyede bir nota çal. Kendi enstrümanınla denemek için kulaklık takıp mikrofonu aç.']]
+let idx=10,model,models=[],active=false,filter='Tümü',list=[],zoom=1,muted=false,last=0,lavaTime=0,mode='rotate',cueTimer,drag=new Map(),pinch
+const exhibitOrder=[10,...catalog.map((_,i)=>i).filter(i=>i!==10)]
 const canvas=$('scene'),stage=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.1,64),ray=new T.Raycaster()
 const renderer=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})?new T.WebGLRenderer({canvas,antialias:true,alpha:true}):new SoftView()
 stage.environment=studio();stage.environmentIntensity=.72
@@ -627,7 +963,7 @@ function render(o,w,h,k=1,tiny=false){
  if(!w||!h)return
  let d=tiny?1:renderer instanceof SoftView?Math.min(1,690/Math.max(w,h)):Math.min(2.4,window.devicePixelRatio||1,1750/Math.max(w,h))
  if(canvas.width!==Math.floor(w*d)||canvas.height!==Math.floor(h*d))renderer.setSize(w*d,h*d,false)
- camera.aspect=w/h;camera.position.z=o.size/(2*Math.tan(14*pi/180)*k*Math.min(1,camera.aspect))
+ camera.aspect=w/h;if(!tiny&&o.pads)k*=Math.min(active?1.19:1.14,Math.max(1,camera.aspect*.91));camera.position.z=o.size/(2*Math.tan(14*pi/180)*k*Math.min(1,camera.aspect))
  camera.position.y=tiny?-.065:-.105;camera.updateProjectionMatrix()
  stage.add(o.node);renderer.render(stage,camera);stage.remove(o.node)
 }
@@ -639,15 +975,16 @@ function card(i){
  el.onclick=()=>{choose(i);window.scrollTo({top:0,behavior:'smooth'})}
  $('cards').append(el)
 }
-function thumbs(i=0){
- if(i>=10)return
- let o=get(i),img=$('cards').children[i].querySelector('img')
- let tmp=o.node.rotation.clone();o.node.rotation.set(...o.angle);render(o,480,350,[1.08,.932,1.16,.934,.928,1.071,1.076,1.2,1.097,1.01][i],true)
- img.src=canvas.toDataURL('image/png');o.node.rotation.copy(tmp);paint();requestAnimationFrame(()=>thumbs(i+1))
+function thumbs(j=0){
+ if(j>=exhibitOrder.length)return
+ let i=exhibitOrder[j],o=get(i),img=$('cards').children[j].querySelector('img')
+ let tmp=o.node.rotation.clone();o.node.rotation.set(...o.angle);render(o,480,350,[1.08,.932,1.16,.934,.928,1.071,1.076,1.2,1.097,1.01,1.045][i],true)
+ img.src=canvas.toDataURL('image/png');o.node.rotation.copy(tmp);paint();requestAnimationFrame(()=>thumbs(j+1))
 }
 function fit(){
  zoom=1;model.node.rotation.set(...model.angle);model.node.position.set(0,0,0)
  if(active&&idx===0)model.node.rotation.set(-.1,0,0);if(active&&idx===1)model.node.rotation.set(-.18,-.15,0)
+ if(active&&idx===10)model.node.rotation.set(-.161,-.142,-.018)
  if(active&&idx===5)model.node.rotation.set(-.08,0,-.06)
  paint()
 }
@@ -659,23 +996,23 @@ function choose(i){
  $('title').textContent=title;$('title').className=title.length>11?'long':'';$('kind').textContent=kind;$('grade').textContent=grade;$('desc').textContent=desc
  $('curr').textContent=String(list.indexOf(i)+1).padStart(2,'0');$('total').textContent=String(list.length).padStart(2,'0')
  document.querySelector('.line b').style.width=(list.indexOf(i)+1)/list.length*100+'%'
- $$('.card').forEach((el,j)=>el.classList.toggle('sel',j===i))
+ $$('.card').forEach(el=>el.classList.toggle('sel',Number(el.dataset.num)===i))
  $('try').innerHTML=icon('play')+'Deneyimle';$('hint').innerHTML=orbit+'Sürükleyerek döndür'
  $('cue').style.opacity=0;fit()
 }
 function move(d){choose(list[(list.indexOf(idx)+list.length+d)%list.length])}
-function filterBy(name){filter=name;list=[];$$('.card').forEach((el,i)=>{el.hidden=filter!='Tümü'&&catalog[i][1]!=name;if(!el.hidden)list.push(i)});$('count').textContent=list.length;$$('#filters button').forEach(e=>e.classList.toggle('sel',e.textContent===name));choose(list.includes(idx)?idx:list[0])}
+function filterBy(name){filter=name;list=[];$$('.card').forEach(el=>{const i=Number(el.dataset.num);el.hidden=filter!='Tümü'&&catalog[i][1]!=name;if(!el.hidden)list.push(i)});$('count').textContent=list.length;$$('#filters button').forEach(e=>e.classList.toggle('sel',e.textContent===name));choose(list.includes(idx)?idx:list[0])}
 function cue(t){$('cue').textContent=t;$('cue').style.opacity=1;clearTimeout(cueTimer);cueTimer=setTimeout(()=>$('cue').style.opacity=0,1350)}
 function full(){let f=document.body.classList.toggle('full');$('expand').innerHTML=icon(f?'close':'full');$('expand').ariaLabel=f?'Kapat':'Tam ekran';paint()}
-function toggleSound(){muted=!muted;$('sound').innerHTML=icon(muted?'mute':'sound');$('sound').title=$('sound').ariaLabel=muted?'Sesi aç':'Sesi kapat';if(ctx)master.gain.setTargetAtTime(muted?0:.65,ctx.currentTime,.012)}
+function toggleSound(){muted=!muted;if(muted&&duo&&(duo.stream||duo.waiting))stopDuoMic(duo);$('sound').innerHTML=icon(muted?'mute':'sound');$('sound').title=$('sound').ariaLabel=muted?'Sesi aç':'Sesi kapat';if(ctx)master.gain.setTargetAtTime(muted?0:.65,ctx.currentTime,.012)}
 const orbit='<svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10C-3 13 2 19 13 19m-3-3 3 3-3 3M25 10c10 3 5 9-6 9M12 6a4 4 0 1 1 8 0v4a4 4 0 1 1-8 0z"/></svg>'
 function boot(){
  $('ambient').innerHTML='<svg viewBox="0 0 900 500" fill="none" preserveAspectRatio="none">'+Array.from({length:24},(_,i)=>'<path d="M0 '+(298+i*2)+' C190 '+(301+i*4)+' 237 '+(70-i*2)+' 464 '+(260+i*3)+' S755 '+(153+i*7)+' 916 '+(133+i*5)+'" stroke="#ccd0da" stroke-width=".84"/>').join('')+'</svg>'
- catalog.forEach((_,i)=>card(i));filterBy('Tümü');requestAnimationFrame(()=>thumbs())
+ exhibitOrder.forEach(card);filterBy('Tümü');requestAnimationFrame(()=>thumbs())
  $$(' #filters button').forEach(el=>el.onclick=()=>filterBy(el.textContent))
- $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reset').onclick=fit;$('expand').onclick=full;$('brand').onclick=()=>filterBy('Tümü');$('sound').onclick=toggleSound
+ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reset').onclick=fit;$('expand').onclick=full;$('brand').onclick=()=>{filterBy('Tümü');choose(10)};$('sound').onclick=toggleSound
  $('try').onclick=()=>active?exitPlay():enter()
- $('about').onclick=()=>dialog('Sergi hakkında','<p><strong>Müziğe Hizmet Eden İcatlar</strong>, İzmir SEV Ortaokulu 6/B ve 6/C öğrencilerinin sınıf tahtasında başlayan tasarımlarını bir araya getiriyor.</p><p>Bir icat seç. Parmağınla döndür, iki parmağınla yakınlaş. Eskiz düğmesinden fikrin temelini gör. Deneyimle düğmesiyle sesleri ve kontrolleri aç.</p><p>Bu dijital prototipler sesleri tarayıcıda üretir. Kamera veya mikrofon kullanmaz. Gerçek sensörlerin yerini dokunma hareketleri ve örnek içerikler alır.</p>')
+ $('about').onclick=()=>dialog('Sergi hakkında','<p><strong>Müziğe Hizmet Eden İcatlar</strong>, İzmir SEV Ortaokulu 6/A, 6/B ve 6/C öğrencilerinin sınıf tahtasında başlayan tasarımlarını bir araya getiriyor.</p><p>Bir icat seç. Parmağınla döndür, iki parmağınla yakınlaş. Eskiz düğmesinden fikrin temelini gör. Deneyimle düğmesiyle sesleri ve kontrolleri aç.</p><p>Bu dijital prototipler sesleri tarayıcıda üretir. Eşestiyon yalnızca mikrofonu açtığında enstrümanını dinler. Ses cihazında işlenir, kaydedilmez ve gönderilmez.</p>')
  $('sketch').onclick=sketch;$('close').onclick=()=>$('modal').close()
  $('modal').onclick=e=>{if(e.target.id==='modal')$('modal').close()}
  new ResizeObserver(paint).observe(canvas)
@@ -748,9 +1085,10 @@ function clock(){return performance.now()/1000}
 function enter(){
  active=true;audio();tone=chord=track=0;tempo=80;speed=1;modeCal=practice=0;lastFoot=0;flashTime=0;solo=-1;off=bands.map(()=>false);vols=[75,79,82,85,65]
  document.body.classList.add('playing');$('try').innerHTML=icon('close')+'İncelemeye dön';$('desc').textContent=catalog[idx][5]
- $('hint').textContent=['Telleri tara','Kadranı dene','Tabana dokun','Baloncuklara dokun','Alıcıyı dene','Tuşlara dokun','Vur veya kaydır','Ayracı başlat','Klavyeyi aşağıda kur','Sarkaca dokun'][idx]
+ $('hint').textContent=['Telleri tara','Kadranı dene','Tabana dokun','Baloncuklara dokun','Alıcıyı dene','Tuşlara dokun','Vur veya kaydır','Ayracı başlat','Klavyeyi aşağıda kur','Sarkaca dokun','Renkli bölmelere dokun'][idx]
  let desk=$('desk');desk.hidden=false
  switch(idx){
+ case 10:startDuo();break
  case 0:
  desk.innerHTML=row(pills('tones',guitars)+'<button class="action" id="strum">Tüm telleri çal</button>','space')+row('<strong>Akor</strong>'+pills('chords',cn))+pads('strings',chords['Açık'].map(n=>solfege(n)))
  wire('tones',setTone);wire('chords',setChord);strikes('strings',pluck)
@@ -790,6 +1128,7 @@ function enter(){
  fit();window.scrollTo(0,0)
 }
 function exitPlay(){
+ if(idx===10)leaveDuo()
  stopMusic();active=false;drag.clear();$('desk').hidden=true;$('desk').innerHTML='';document.body.classList.remove('playing')
  if(idx===1)model.panels.forEach((o,j)=>o.visible=j===0);model.node.scale.setScalar(1);model.parts.forEach(o=>{o.scale.y=idx===3?o.scale.y:1;if(idx===0)o.position.x=0;if(idx===2)o.material=o.userData.twin.material=yellow;if(idx===5)o.position.z=.052})
  if(idx===0||idx===5){if(idx===0)model.dial.rotation.z=0;else model.dial.position.y=.887;model.display(idx?'FLÜT':'AKUSTİK')}
@@ -864,6 +1203,8 @@ function toggle(){
 }
 function touch({type,i}){
  switch(type){
+ case 'duo':duoMode(i);break
+ case 'duoSound':duoVoice(true);break
  case 'string':pluck(i);break
  case 'tone':if(idx===1)watchMode((tone+1)%3);else{setTone((tone+1)%(idx?10:4));cue((idx?windNames:guitars)[tone])}break
  case 'chord':setChord((chord+(i?1:-1)+cn.length)%cn.length);cue(cn[chord]);break
@@ -954,6 +1295,7 @@ function pulse(){
  if(!pressed)model.display(solfege(lessons[practice][stepIndex]))
 }
 function animatePlay(t){
+ if(idx===10)return duoFrame(t)
  let dt=t-flashTime
  if(idx===0||idx===5||idx===2){
  let changed=false
@@ -984,7 +1326,8 @@ function sketch(){
  ['M118 113C112 3 299-18 307 104S125 237 118 113 M146 45Q240 112 147 179M272 43Q194 110 277 174M114 112H309M212 19L209 204','Vuruş açısı • Darbe şiddeti'],
  ['M92 22H152L155 192H94Z M99 29H146V51H99ZM111 70H134V92H111Z M203 39Q273 4 336 35V189Q276 211 207 191Z M226 65q21-10 38 0t39 0 M222 90q21-10 38 0t39 0 M225 118q21-10 38 0t39 0 M224 152q21-10 38 0t39 0','Okuyucu • Sayfa'],
  ['M89 25L111 92L309 85L342 20 M128 94L140 118L211 113L210 91M215 90L218 113L288 103L296 85 M160 197L111 148L121 141L145 156L129 133L140 127L175 160L192 154L182 182Z M260 200L305 153L295 140L272 161L285 133L275 126L238 163L222 156L236 183Z','Gözlük • El kalibrasyonu'],
- ['M138 190Q142 7 211 18Q274 22 280 190L138 188 M153 184L154 205M266 188V203M208 187L206 82M193 83H220V106H193Z M178 54L191 66M200 33L203 50M230 39L223 52M251 59L239 71','Sarkaç • Nota takibi']]
+ ['M138 190Q142 7 211 18Q274 22 280 190L138 188 M153 184L154 205M266 188V203M208 187L206 82M193 83H220V106H193Z M178 54L191 66M200 33L203 50M230 39L223 52M251 59L239 71','Sarkaç • Nota takibi'],
+ ['M34 50L121 100L99 69M121 100L90 104 M170 42L372 40L366 179L146 182ZM258 42L250 177M162 107L365 104M201 50L201 103L209 103L210 49ZM320 46L322 100L331 102L330 43ZM219 150L219 180L225 180L224 149ZM276 149L275 178L280 178L282 149Z','Dört bölme • Canlı eşlik']]
  let [path,txt]=diagrams[idx]
  dialog(title,'<svg viewBox="0 0 420 225"><g stroke="#254ca2" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/><path opacity=".3" transform="translate(2 1)" d="'+path+'"/></g></svg><p><b>'+grade+' · '+txt+'</b></p><p>'+catalog[idx][3]+'</p><p><small>Sınıftaki çizim ve anlatımdan yeniden çizilen kavram eskizi.</small></p>')
 }
