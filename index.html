@@ -802,17 +802,19 @@ function rhythm(a,s){
 }
 function visor(p,s){
  s.lenses=[]
+ // Keep the iridescent finish for inspection. A satin coating keeps projections legible during play.
+ s.playGlass=new T.MeshPhysicalMaterial({color:'#10162f',metalness:.22,roughness:.43,specularIntensity:.23,clearcoat:.09,clearcoatRoughness:.38})
  let rim=mat('#eeeef8',.44,.26,grain,.002),lens=new T.MeshPhysicalMaterial({color:'#201a44',metalness:.84,roughness:.143,clearcoat:1,iridescence:.91,iridescenceIOR:1.8})
  for(let h of [-1,1]){
  let a=group(p,h*.759,0,.31,0,h*.219,0)
- slab(a,rubber,1.474,1.087,.408,.407,0,0,-.124,.089);slab(a,rim,1.443,1.058,.246,.401,0,0,.143,.093);slab(a,lens,1.41,1.021,.124,.385,0,0,.344,.049)
+ slab(a,rubber,1.474,1.087,.408,.407,0,0,-.124,.089);slab(a,rim,1.443,1.058,.246,.401,0,0,.143,.093);let front=slab(a,lens,1.41,1.021,.124,.385,0,0,.344,.049)
  let optical=group(a,0,0,-.441,0,pi);tor(optical,black,.414,.065,0,0,0);ball(optical,lens,.391,.391,.066,0,0,0)
  for(let i=0;i<2;i++){let x=h*(.473-.183*i);cyl(a,ti,.063,.019,x,.279,.461);cyl(a,ink,.049,.014,x,.279,.477);ball(a,lens,.032,.032,.026,x,.279,.491)}
  box(a,rim,.216,.438,1.263,.107,h*.762,.103,-.596);cyl(a,ti,.206,.09,h*.835,.097,-.206,0,0,X)
  let side=group(a,h*.88,.097,-.206,0,h*X);mark(side,0,0,0,.213,black)
  path(p,black,[[h*1.457,.104,-.611],[h*1.385,.106,-1.262],[h*1.273,-.018,-1.617],[h*1.218,-.417,-1.806]],.092)
  let led=box(a,lit('#61fbe2'),.192,.023,.017,.008,h*.445,-.26,.464)
- s.lenses.push({a,led,h})}
+ s.lenses.push({a,led,h,front,lens})}
  box(p,black,.64,.678,.462,.194,0,.111,.372);box(p,lens,.348,.602,.193,.089,0,.156,.727);mark(p,0,.247,.826,.167,ivory)
 }
 ;
@@ -1246,7 +1248,8 @@ function showLensMode(mode){
    clearTimeout(obj.userData.relax);obj.material.color.copy(color)
   }))
  })
- s.lenses.forEach(({led})=>{
+ s.lenses.forEach(({led,front,lens})=>{
+  front.material=mode===null?lens:s.playGlass
   led.position.y=mode===1?-.329:-.26
   led.material.color.set(visorTints[mode]||'#61fbe2')
  })
